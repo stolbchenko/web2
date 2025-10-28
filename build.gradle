@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'itmo.programming'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Provided by WildFly 38 (Jakarta EE 10 / Servlet 6)
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    // CDI / Inject APIs for compilation (provided at runtime by WildFly)
+    compileOnly 'jakarta.enterprise:jakarta.enterprise.cdi-api:4.0.1'
+    compileOnly 'jakarta.inject:jakarta.inject-api:2.0.1'
+
+    implementation 'org.freemarker:freemarker:2.3.33'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+war {
+    // final artifact name
+    archiveFileName = 'hueta.war'
+}

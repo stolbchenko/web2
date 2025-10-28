@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web2.0</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 24px; }
+        .noscript { color: #b00020; }
+    </style>
+</head>
+<body>
+<noscript>
+    <p class="noscript">Для работы приложения требуется JavaScript. Нажмите кнопку для входа.</p>
+    <form action="controller" method="post">
+        <button type="submit">Открыть приложение</button>
+    </form>
+    <hr>
+</noscript>
+<form id="bootstrapForm" action="controller" method="post"></form>
+<script>
+    (function() {
+        document.getElementById('bootstrapForm').submit();
+    })();
+    </script>
+</body>
+</html>
+
+

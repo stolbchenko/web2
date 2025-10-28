@@ -1,0 +1,153 @@
+:root {
+  /* Dark theme is default */
+  --bg: #0f1115;
+  --fg: #e6e6e6;
+  --muted: #a0a0a0;
+  --border: #2a2f3a;
+  --card-bg: #151823;
+  --btn-bg: #1a1f2b;
+  --btn-fg: #e6e6e6;
+  --btn-border: #2b3240;
+  --btn-active-bg: #2b6cb0;
+  --btn-active-fg: #ffffff;
+  --axis: #c9d1d9;
+  --canvas-bg: #0f1115;
+  --error: #ff6b6b;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  margin: 24px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.row {
+  margin: 8px 0;
+}
+
+label,
+.group-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.error {
+  color: #ff6b6b;
+  margin: 8px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background: #1e2533;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.btn.active {
+  background: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+  border-color: var(--btn-active-bg);
+}
+
+canvas {
+  width: 320px;
+  height: 320px;
+  border: 1px solid var(--border);
+  background: var(--canvas-bg);
+  cursor: crosshair;
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#errorBox {
+  display: none;
+}
+
+.toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.toast {
+  background: var(--card-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--btn-active-bg);
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px var(--shadow);
+  min-width: 240px;
+  max-width: 360px;
+}
+
+.toast.error {
+  border-left-color: var(--error);
+}
+
+.toast.hide {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
